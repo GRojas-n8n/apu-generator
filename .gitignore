@@ -2,6 +2,14 @@ node_modules/
 dist/
 build/
 .env
+.env.local
 *.log
 .DS_Store
 coverage/
+
+# Next.js
+.next/
+out/
+
+# Runtime — generado por api/lib/licencia.php en producción
+.licencia_cache.json

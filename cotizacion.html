@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cotización — APU Generator</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#f8fafc;color:#1e293b;line-height:1.6}
+.container{max-width:900px;margin:2rem auto;padding:0 1.5rem}
+.cotizacion{background:#fff;border-radius:24px;box-shadow:0 4px 24px rgba(0,0,0,.08);overflow:hidden}
+.header{background:linear-gradient(135deg,#1e293b,#334155);color:#fff;padding:2.5rem 2rem}
+.header h1{font-size:1.5rem;font-weight:600;margin-bottom:.25rem;opacity:.8}
+.header h2{font-size:2.25rem;font-weight:800;margin-bottom:.5rem}
+.header .folio{font-size:.875rem;opacity:.6}
+.body{padding:2rem}
+.section{margin-bottom:2rem}
+.section h3{font-size:1.125rem;font-weight:700;color:#0f172a;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:2px solid #e2e8f0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem}
+.field label{display:block;font-size:.75rem;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.25rem}
+.field p{font-size:1rem;font-weight:500;color:#0f172a}
+table{width:100%;border-collapse:collapse;margin-bottom:1.5rem}
+th{background:#f1f5f9;text-align:left;padding:.75rem 1rem;font-size:.75rem;font-weight:600;color:#475569;text-transform:uppercase;letter-spacing:.5px}
+td{padding:.75rem 1rem;border-bottom:1px solid #f1f5f9;font-size:.875rem;color:#334155}
+tr:last-child td{border-bottom:none}
+.total-row td{font-weight:700;font-size:1rem;color:#0f172a;border-top:2px solid #0f172a;padding-top:1rem}
+.total-row .price{font-size:1.25rem;color:#059669}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem}
+.card{background:#f8fafc;border-radius:12px;padding:1.5rem;border:1px solid #e2e8f0}
+.card h4{font-size:1rem;font-weight:700;color:#0f172a;margin-bottom:.5rem}
+.card .price{font-size:2rem;font-weight:800;color:#059669;margin-bottom:.25rem}
+.card .period{font-size:.875rem;color:#64748b;margin-bottom:.75rem}
+.card ul{list-style:none;padding:0}
+.card li{padding:.35rem 0;font-size:.875rem;color:#475569;padding-left:1.25rem;position:relative}
+.card li::before{content:"✓";position:absolute;left:0;color:#059669;font-weight:700}
+.card.no-incluye{background:#fef2f2;border-color:#fecaca}
+.card.no-incluye .price{color:#dc2626}
+.card.no-incluye li::before{content:"✗";color:#dc2626}
+.footer{background:#f8fafc;padding:1.5rem 2rem;border-top:1px solid #e2e8f0;text-align:center}
+.footer p{font-size:.75rem;color:#94a3b8;margin-bottom:.25rem}
+.footer strong{color:#64748b}
+formula{display:block;background:#f1f5f9;border-radius:8px;padding:1rem;font-family:'Courier New',monospace;font-size:.875rem;color:#334155;margin-bottom:1rem}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="cotizacion">
+<div class="header">
+<h1>MÁS Impulso Digital</h1>
+<h2>APU Generator</h2>
+<p class="folio">Folio: MID-apu-generator-20260614</p>
+</div>
+<div class="body">
+<div class="section">
+<h3>Resumen del proyecto</h3>
+<div class="grid">
+<div class="field"><label>Cliente</label><p>APU Generator (producto propio)</p></div>
+<div class="field"><label>Fecha</label><p>14 de junio de 2026</p></div>
+<div class="field"><label>Proyecto</label><p>Generador inteligente de matrices de Precios Unitarios para la industria de la construcción</p></div>
+<div class="field"><label>Duración estimada</label><p>6 semanas (MVP)</p></div>
+</div>
+</div>
+<div class="section">
+<h3>Descripción</h3>
+<p style="color:#475569;margin-bottom:0">Sistema basado en Inteligencia Artificial que automatiza la creación de matrices de Precios Unitarios. Recibe un catálogo de conceptos en Excel y genera automáticamente la estructura de materiales, mano de obra y equipo de cada concepto. El analista recibe una base al 85% de precisión y solo afina el 15% restante. Incluye modo offline para consulta del residente de obra.</p>
+</div>
+<div class="section">
+<h3>Módulos incluidos</h3>
+<table>
+<thead><tr><th>#</th><th>Módulo</th><th>Descripción</th></tr></thead>
+<tbody>
+<tr><td>01</td><td>Autenticación y multi-tenant</td><td>Login JWT, aislamiento de datos por empresa</td></tr>
+<tr><td>02</td><td>Catálogo de insumos</td><td>Materiales, MO, maquinaria — CRUD + importación Excel</td></tr>
+<tr><td>03</td><td>Procesamiento IA</td><td>Parseo de Excel, generación de estructura APU vía LLM</td></tr>
+<tr><td>04</td><td>Edición y validación</td><td>Tarjeta APU editable, recalculo automático, validación humana</td></tr>
+<tr><td>05</td><td>Factor de sobrecosto</td><td>El usuario ingresa indirectos/financiamiento/utilidad manualmente</td></tr>
+<tr><td>06</td><td>Exportación</td><td>XLSX, PDF tarjetas, Excel estructurado para Opus/Neodata</td></tr>
+<tr><td>07</td><td>Dashboard</td><td>Resumen del proyecto, avances, gráficas</td></tr>
+<tr><td>08</td><td>Modo offline</td><td>Cache local, cola de cambios, sincronización en lote</td></tr>
+<tr><td>09</td><td>Historial y auditoría</td><td>Trazabilidad de cada cambio y generación</td></tr>
+<tr><td>10</td><td>Chat contextual IA</td><td>Asistente conversacional sobre el proyecto</td></tr>
+</tbody>
+</table>
+</div>
+<div class="section">
+<h3>🔮 Funcionalidades IA adicionales</h3>
+<table>
+<thead><tr><th>Función</th><th>Qué hace</th></tr></thead>
+<tbody>
+<tr><td>Extracción inteligente de PDF</td><td>Lee marcas, resistencias y aditivos de las especificaciones técnicas</td></tr>
+<tr><td>Contexto regional</td><td>Ajusta recomendaciones según zona geográfica del proyecto</td></tr>
+<tr><td>Búsqueda semántica</td><td>Encuentra insumos por descripción, no solo por nombre exacto</td></tr>
+<tr><td>Validación de coherencia</td><td>IA revisa cantidades y unidades antes de validar</td></tr>
+<tr><td>Sugerencia de alternativos</td><td>Comparativa de precio de materiales similares en tiempo real</td></tr>
+<tr><td>Detección de anomalías</td><td>Marca conceptos con costo fuera del promedio del proyecto</td></tr>
+<tr><td>Resumen ejecutivo IA</td><td>Narrativa automática del estado y costos del proyecto</td></tr>
+<tr><td>Autoaprendizaje</td><td>El sistema aprende de las correcciones del analista y mejora sus sugerencias</td></tr>
+</tbody>
+</table>
+</div>
+<div class="section">
+<h3>Inversión</h3>
+<div class="columns">
+<div class="card">
+<h4>Pago único — V1</h4>
+<div class="price">$55,000 MXN</div>
+<p class="period">Aprox. $2,750 USD</p>
+<ul>
+<li>Código fuente completo y derechos de uso</li>
+<li>Instalación en servidor de tu elección</li>
+<li>Exportación XLSX, PDF y Opus/Neodata</li>
+<li>Base de conocimiento de insumos incluida</li>
+<li>🔮 7 funcionalidades IA adicionales</li>
+<li>Chat contextual con IA</li>
+<li>Marca blanca configurable</li>
+</ul>
+</div>
+<div class="card">
+<h4>Renta mensual — V1</h4>
+<div class="price">$3,000 MXN</div>
+<p class="period">Aprox. $150 USD/mes</p>
+<ul>
+<li>Hospedaje en internet incluido</li>
+<li>Actualizaciones automáticas</li>
+<li>Soporte técnico continuo</li>
+<li>Respaldos de información periódicos</li>
+</ul>
+</div>
+</div>
+<div style="background:#f0fdf4;border-radius:12px;padding:1rem;border:1px solid #bbf7d0;margin-bottom:1.5rem">
+<p style="font-size:.875rem;color:#166534"><strong>✔ Incluye:</strong> Desarrollo completo de los 10 módulos, integración con IA (API OpenRouter), interfaz web responsive, marca blanca configurable, instalación y puesta en marcha.</p>
+</div>
+<div style="background:#fef2f2;border-radius:12px;padding:1rem;border:1px solid #fecaca;margin-bottom:1.5rem">
+<p style="font-size:.875rem;color:#991b1b"><strong>✗ No incluye:</strong> Consumo de API de IA (se paga aparte al proveedor, aprox. $200-$500 MXN/mes según uso). Dominio propio (si se desea uno personalizado). Capacitación presencial.</p>
+</div>
+<div class="section">
+<h3>V2 — Sistema de suscripción y control maestro</h3>
+<p style="color:#475569;margin-bottom:1rem">Para rentar el sistema a múltiples clientes con bloqueo automático por falta de pago y dashboard de control exclusivo.</p>
+<div class="columns">
+<div class="card">
+<h4>V2 — Pago único adicional</h4>
+<div class="price">+$15,000 MXN</div>
+<p class="period">Se suma al V1</p>
+<ul>
+<li>Dashboard maestro con lista de empresas suscritas</li>
+<li>Bloqueo automático al vencer suscripción</li>
+<li>Desbloqueo manual desde el dashboard</li>
+<li>Notificaciones de caducidad por Telegram</li>
+<li>Historial de cambios de estatus</li>
+</ul>
+</div>
+<div class="card no-incluye">
+<h4>V2 — En renta mensual V1</h4>
+<div class="price">$0</div>
+<p class="period">Sin costo extra</p>
+<ul>
+<li>Si contratas renta mensual V1, el V2 está incluido</li>
+<li>Puedes rentar a tus clientes desde el día 1</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="section">
+<h3>Fórmula de cálculo del APU</h3>
+<formula>
+CD = Materiales + Mano de Obra + Maquinaria + Herramienta(2-5%)
+PU = CD × (1 + Indirectos/100) × (1 + Financiamiento/100) × (1 + Utilidad/100) × (1 + Cargos/100)
+</formula>
+<p style="font-size:.75rem;color:#94a3b8;margin-bottom:0">* Los porcentajes de sobrecosto son ingresados manualmente por el usuario. El sistema nunca los sugiere.</p>
+</div>
+</div>
+<div class="footer">
+<p>Cotización generada el 14 de junio de 2026</p>
+<p>Tipo de cambio referencial: $20.00 MXN/USD</p>
+<p><strong>MÁS Impulso Digital</strong> — contacto@masimpulsodigital.com</p>
+</div>
+</div>
+</div>
+</body>
+</html>
